@@ -1,0 +1,38 @@
+name: Build OP15 A8xx
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          { grep -rl packages.microsoft.com /etc/apt/sources.list.d/ 2>/dev/null || true; } | xargs -r sudo rm -f
+          if [ -f .github/scripts/apt_sources_repair.sh ]; then bash .github/scripts/apt_sources_repair.sh; fi
+          sudo apt-get update
+          sudo apt-get install -y ninja-build patchelf unzip flex bison git perl python3-pip glslang-tools curl zip patch ccache
+          pip3 install --break-system-packages meson==1.12.1 mako
+      - name: Write OP15 patches
+        run: |
+          mkdir -p patches/op15
+          echo 'ZGlmZiAtLWdpdCBhL3NyYy9mcmVlZHJlbm8vdnVsa2FuL3R1X2RldmljZS5jYyBiL3NyYy9mcmVlZHJlbm8vdnVsa2FuL3R1X2RldmljZS5jYwppbmRleCAzYTYzNTM1Li5iMWY4NjZkIDEwMDY0NAotLS0gYS9zcmMvZnJlZWRyZW5vL3Z1bGthbi90dV9kZXZpY2UuY2MKKysrIGIvc3JjL2ZyZWVkcmVuby92dWxrYW4vdHVfZGV2aWNlLmNjCkBAIC0zMDgyLDkgKzMwODIsNiBAQCB0dV9DcmVhdGVEZXZpY2UoVmtQaHlzaWNhbERldmljZSBwaHlzaWNhbERldmljZSwKICAgICAgIHZrX2RldmljZV9kaXNwYXRjaF90YWJsZV9mcm9tX2VudHJ5cG9pbnRzKAogICAgICAgICAgJmRpc3BhdGNoX3RhYmxlLCAmdHVfZGV2aWNlX2VudHJ5cG9pbnRzX2E4eHgsIGZhbHNlKTsKICAgIH0KLSAgIAotICAgLyogSEFDSzogZGlzYWJsZSBjb25jdXJyZW50IGJpbm5pbmcgZm9yIG5vdyAqLwotICAgdHVfZW52LmRlYnVnIHw9IFRVX0RFQlVHX05PX0NPTkNVUlJFTlRfQklOTklORzsKIAogICAgdmtfZGV2aWNlX2Rpc3BhdGNoX3RhYmxlX2Zyb21fZW50cnlwb2ludHMoCiAgICAgICAmZGlzcGF0Y2hfdGFibGUsICZ3c2lfZGV2aWNlX2VudHJ5cG9pbnRzLCBmYWxzZSk7Cg==' | base64 -d > patches/op15/0001-tu-drop-ineffective-nocb-hack.patch
+          echo 'ZGlmZiAtLWdpdCBhL3NyYy9mcmVlZHJlbm8vdnVsa2FuL3R1X2RldmljZS5jYyBiL3NyYy9mcmVlZHJlbm8vdnVsa2FuL3R1X2RldmljZS5jYwppbmRleCBiMWY4NjZkLi42OWUzNDU0IDEwMDY0NAotLS0gYS9zcmMvZnJlZWRyZW5vL3Z1bGthbi90dV9kZXZpY2UuY2MKKysrIGIvc3JjL2ZyZWVkcmVuby92dWxrYW4vdHVfZGV2aWNlLmNjCkBAIC0xODc1LDYgKzE4NzUsMTQgQEAgdHVfcGh5c2ljYWxfZGV2aWNlX2luaXQoc3RydWN0IHR1X3BoeXNpY2FsX2RldmljZSAqZGV2aWNlLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICZkZXZpY2UtPmNvbmZpZ19nbWVtLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICZkZXZpY2UtPmNvbmZpZ19zeXNtZW0pOwogCisgICAgICBpZiAoaW5mby5jaGlwID09IDgpCisgICAgICAgICBtZXNhX2xvZ2koIk9QMTU6IGNoaXBfaWQ9MHglIiBQUkl4NjQgIiBnbWVtPSV1IHVzYWJsZT0ldSBjY3U9JXUgIgorICAgICAgICAgICAgICAgICAgICJzbGljZXM9JXUgY2I9JWQiLAorICAgICAgICAgICAgICAgICAgIGRldmljZS0+ZGV2X2lkLmNoaXBfaWQsICh1bnNpZ25lZCkgZGV2aWNlLT5nbWVtX3NpemUsCisgICAgICAgICAgICAgICAgICAgKHVuc2lnbmVkKSBkZXZpY2UtPnVzYWJsZV9nbWVtX3NpemVfZ21lbSwKKyAgICAgICAgICAgICAgICAgICAodW5zaWduZWQpIGluZm8ubnVtX2NjdSwgKHVuc2lnbmVkKSBpbmZvLm51bV9zbGljZXMsCisgICAgICAgICAgICAgICAgICAgKGludCkgaW5zdGFuY2UtPmRyaXJjLnBlcmYuYWxsb3dfY29uY3VycmVudF9iaW5uaW5nKTsKKwogICAgICAgaWYgKCFpbnN0YW5jZS0+ZHJpcmMubWlzYy5kb250X3Jlc2VydmVfZGVzY3JpcHRvcl9zZXQpIHsKICAgICAgICAgIGRldmljZS0+dXNhYmxlX3NldHMgPSBkZXZpY2UtPnJlc2VydmVkX3NldF9pZHggPSBkZXZpY2UtPmluZm8tPnByb3BzLm1heF9zZXRzIC0gMTsKICAgICAgIH0gZWxzZSB7Cg==' | base64 -d > patches/op15/0002-tu-log-a8xx-device-report.patch
+          cat > patches/op15/apply.py <<'PY'
+          import pathlib, subprocess
+          for p in sorted(pathlib.Path(__file__).resolve().parent.glob("*.patch")):
+              subprocess.run(["git", "apply", "--verbose", str(p)], check=True)
+          PY
+      - name: Build
+        run: |
+          export BUILD_VERSION="${{ github.run_number }}"
+          export MESA_COMMIT=436a8277d6135b206d3eef3cb6a895daf84cb8bd
+          export EXTRA_PATCH=patches/a8xx_gen8.patch
+          export EXTRA_SCRIPT=patches/a825_entry.py:patches/a8xx_shared_mem.py:patches/a8xx_no_double_threadsize.py:patches/a850.py:patches/one/malu.py:patches/op15/apply.py
+          export META_NAME="Turnip OP15 A8xx r${{ github.run_number }}"
+          bash build_turnip.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: turnip-op15-a8xx
+          path: turnip_workdir/mesa-turnip-*.zip
+          if-no-files-found: error
