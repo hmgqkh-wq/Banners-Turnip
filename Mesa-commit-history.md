@@ -5,6 +5,7 @@ A complete log of every Banners-Turnip release — newest first. Each entry link
 <!-- BUILDS_TABLE_START -->
 | Tag | Date | Mesa Commit | Commit Title | Vulkan |
 | :--- | :--- | :--- | :--- | :--- |
+| [v27.0.0-20261229-r2](https://github.com/hmgqkh-wq/Banners-Turnip/releases/tag/v27.0.0-20261229-r2) | 2026-12-29 | [`f31412a`](https://gitlab.freedesktop.org/mesa/mesa/-/commit/f31412a27a9ffe69ea54b7d2c1c8a3651e1ab39d) | jay: scalarize bcsel after the final constant folding | Vulkan 1.4.370 |
 | [v27.0.0-20261229](https://github.com/hmgqkh-wq/Banners-Turnip/releases/tag/v27.0.0-20261229) | 2026-12-29 | [`5792e4a`](https://gitlab.freedesktop.org/mesa/mesa/-/commit/5792e4a2be079270e4245f1f3f2a53e65dc6a8a3) | iris: don't read pipe_surface templates as iris_surface in clears | Vulkan 1.4.370 |
 | [v27.0.0-20261228-r3](https://github.com/hmgqkh-wq/Banners-Turnip/releases/tag/v27.0.0-20261228-r3) | 2026-12-28 | [`44a9ebb`](https://gitlab.freedesktop.org/mesa/mesa/-/commit/44a9ebbe9aaeace0453740a28a2db275d8d0604d) | freedreno/registers: Add MEMSIZEPERITEM max size comment | Vulkan 1.4.370 |
 | [v27.0.0-20261228-r2](https://github.com/hmgqkh-wq/Banners-Turnip/releases/tag/v27.0.0-20261228-r2) | 2026-12-28 | [`6ea7293`](https://gitlab.freedesktop.org/mesa/mesa/-/commit/6ea72935a5578687cfa2da5bd61d0b2af9b19ac1) | broadcom/ci: add rpi4/gl ci-tron pemerge job | Vulkan 1.4.370 |

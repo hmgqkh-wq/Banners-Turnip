@@ -133,12 +133,12 @@ The A8xx recipe above plus the A722 entry, in one driver that runs on every Adre
 | :--- | :--- |
 | **Mesa version** | 27.0.0 |
 | **Vulkan version** | Vulkan 1.4.370 |
-| **Commit** | [`5792e4a`](https://gitlab.freedesktop.org/mesa/mesa/-/commit/5792e4a2be079270e4245f1f3f2a53e65dc6a8a3) |
+| **Commit** | [`f31412a`](https://gitlab.freedesktop.org/mesa/mesa/-/commit/f31412a27a9ffe69ea54b7d2c1c8a3651e1ab39d) |
 | **Commit date** | 2026-12-29 |
-| **Commit title** | iris: don't read pipe_surface templates as iris_surface in clears |
+| **Commit title** | jay: scalarize bcsel after the final constant folding |
 | **Build date** | 20261229 |
 | **Downloads** | X11 / AdrenoTools: 3 ZIPs · Bannerlator Wayland: 3 ZIPs · Linux runtime: 3 ZIPs |
-| **Release** | [v27.0.0-20261229](https://github.com/hmgqkh-wq/Banners-Turnip/releases/tag/v27.0.0-20261229) |
+| **Release** | [v27.0.0-20261229-r2](https://github.com/hmgqkh-wq/Banners-Turnip/releases/tag/v27.0.0-20261229-r2) |
 <!-- LATEST_BUILD_END -->
 
 ---
@@ -148,6 +148,7 @@ The A8xx recipe above plus the A722 entry, in one driver that runs on every Adre
 <!-- RECENT_BUILDS_START -->
 | Tag | Date | Commit | Description | Vulkan |
 | :--- | :--- | :--- | :--- | :--- |
+| [v27.0.0-20261229-r2](https://github.com/hmgqkh-wq/Banners-Turnip/releases/tag/v27.0.0-20261229-r2) | 2026-12-29 | [`f31412a`](https://gitlab.freedesktop.org/mesa/mesa/-/commit/f31412a27a9ffe69ea54b7d2c1c8a3651e1ab39d) | jay: scalarize bcsel after the final constant folding | Vulkan 1.4.370 |
 | [v27.0.0-20261229](https://github.com/hmgqkh-wq/Banners-Turnip/releases/tag/v27.0.0-20261229) | 2026-12-29 | [`5792e4a`](https://gitlab.freedesktop.org/mesa/mesa/-/commit/5792e4a2be079270e4245f1f3f2a53e65dc6a8a3) | iris: don't read pipe_surface templates as iris_surface in clears | Vulkan 1.4.370 |
 | [v27.0.0-20261228-r3](https://github.com/hmgqkh-wq/Banners-Turnip/releases/tag/v27.0.0-20261228-r3) | 2026-12-28 | [`44a9ebb`](https://gitlab.freedesktop.org/mesa/mesa/-/commit/44a9ebbe9aaeace0453740a28a2db275d8d0604d) | freedreno/registers: Add MEMSIZEPERITEM max size comment | Vulkan 1.4.370 |
 <!-- RECENT_BUILDS_END -->
